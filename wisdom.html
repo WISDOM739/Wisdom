@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Kabale University</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffcc00, #4caf50);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-color: #4caf50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .university-info h1 {
+            color: #4caf50;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .university-info p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info h2 {
+            color: #4caf50;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .user-info p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            color: #4caf50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ffcc00;
+        }
+
+        .student-details {
+            grid-column: 1 / -1;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            margin-bottom: 10px;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .info-value {
+            color: #333;
+            font-size: 16px;
+        }
+
+        .courses-list {
+            list-style-type: none;
+        }
+
+        .course-item {
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .paid {
+            background-color: rgba(76, 175, 80, 0.2);
+            border-left: 4px solid #4caf50;
+        }
+
+        .unpaid {
+            background-color: rgba(255, 0, 0, 0.1);
+            border-left: 4px solid #f44336;
+        }
+
+        .status {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-paid {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .status-unpaid {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .fee-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .fee-item {
+            text-align: center;
+        }
+
+        .fee-amount {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .paid-amount {
+            color: #4caf50;
+        }
+
+        .unpaid-amount {
+            color: #f44336;
+        }
+
+        .fee-label {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .notice {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            font-size: 14px;
+            padding: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .user-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">KABALE<br>UNIVERSITY</div>
+                <div class="university-info">
+                    <h1>Kabale University</h1>
+                    <p>Student Academic Portal</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <h2>ARIGYE WISDOM</h2>
+                <p>Year One - Information Technology</p>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="card student-details">
+                <h3>Student Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Full Name</div>
+                        <div class="info-value">ARIGYE WISDOM</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Registration Number</div>
+                        <div class="info-value">2025/A/DIT/4565/F</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Academic Year</div>
+                        <div class="info-value">2025/2026</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Program</div>
+                        <div class="info-value">Bachelor of Information Technology</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Year of Study</div>
+                        <div class="info-value">Year One</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Status</div>
+                        <div class="info-value">Active Student</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Paid Courses</h3>
+                <ul class="courses-list">
+                    <li class="course-item paid">
+                        <span>Web Programming and Marketing</span>
+                        <span class="status status-paid">PAID</span>
+                    </li>
+                    <li class="course-item paid">
+                        <span>Operating System</span>
+                        <span class="status status-paid">PAID</span>
+                    </li>
+                    <li class="course-item paid">
+                        <span>Computer Software</span>
+                        <span class="status status-paid">PAID</span>
+                    </li>
+                    <li class="course-item paid">
+                        <span>Computer Applications</span>
+                        <span class="status status-paid">PAID</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Unpaid Courses</h3>
+                <ul class="courses-list">
+                    <li class="course-item unpaid">
+                        <span>Entrepreneur Development</span>
+                        <span class="status status-unpaid">UNPAID</span>
+                    </li>
+                    <li class="course-item unpaid">
+                        <span>Communication Skills</span>
+                        <span class="status status-unpaid">UNPAID</span>
+                    </li>
+                </ul>
+                
+                <div class="fee-summary">
+                    <div class="fee-item">
+                        <div class="fee-amount paid-amount">4 Courses</div>
+                        <div class="fee-label">Paid</div>
+                    </div>
+                    <div class="fee-item">
+                        <div class="fee-amount unpaid-amount">2 Courses</div>
+                        <div class="fee-label">Pending Payment</div>
+                    </div>
+                </div>
+                
+                <div class="notice">
+                    <strong>Notice:</strong> You have not yet cleared the payment for optional courses. Please complete your payment to avoid any registration issues.
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Kabale University Student Portal. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

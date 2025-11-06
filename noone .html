@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Kabale University</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffcc00, #4caf50);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 8px solid #4caf50;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .university-info h1 {
+            color: #2e7d32;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .university-info p {
+            color: #555;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .user-info {
+            text-align: right;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-info h2 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .user-info p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #ffcc00;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+        }
+
+        .card h3 i {
+            margin-right: 10px;
+            color: #ffcc00;
+        }
+
+        .student-details {
+            grid-column: 1 / -1;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .courses-list {
+            list-style-type: none;
+        }
+
+        .course-item {
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .course-item:hover {
+            transform: scale(1.02);
+        }
+
+        .paid {
+            background-color: rgba(76, 175, 80, 0.15);
+            border-left: 6px solid #4caf50;
+        }
+
+        .unpaid {
+            background-color: rgba(244, 67, 54, 0.1);
+            border-left: 6px solid #f44336;
+        }
+
+        .status {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .status-paid {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .status-unpaid {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .fee-details {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .fee-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px dashed #ddd;
+        }
+
+        .fee-item {
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            flex: 1;
+            margin: 0 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .total-paid {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+        }
+
+        .pending {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+
+        .unchr {
+            background: linear-gradient(135deg, #2196f3, #0d47a1);
+            color: white;
+        }
+
+        .fee-amount {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .fee-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .notice {
+            background-color: #fff3cd;
+            border-left: 6px solid #ffc107;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .notice i {
+            color: #ff9800;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            font-size: 16px;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .payment-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .payment-btn:hover {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .user-info {
+                text-align: center;
+                margin-top: 20px;
+                width: 100%;
+            }
+            
+            .fee-summary {
+                flex-direction: column;
+            }
+            
+            .fee-item {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">KABALE<br>UNIVERSITY</div>
+                <div class="university-info">
+                    <h1>Kabale University</h1>
+                    <p>Student Academic Portal</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <h2>ARIGYE WISDOM</h2>
+                <p>Year One - Information Technology</p>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="card student-details">
+                <h3><i class="fas fa-user-graduate"></i> Student Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Full Name</div>
+                        <div class="info-value">ARIGYE WISDOM</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Registration Number</div>
+                        <div class="info-value">2025/A/DIT/4565/F</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Academic Year</div>
+                        <div class="info-value">2025/2026</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Program</div>
+                        <div class="info-value">Bachelor of Information Technology</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Year of Study</div>
+                        <div class="info-value">Year One</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Status</div>
+                        <div class="info-value">Active Student</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-check-circle"></i> Paid Courses</h3>
+                <ul class="courses-list">
+                    <li class="course-item paid">
+                        <div>
+                            <span>Web Programming and Marketing</span>
+                            <div class="fee-details">Course Fee: UGX 285,000</div>
+                        </div>
+                        <span class="status status-paid">PAID</span>
+                    </li>
+                    <li class="course-item paid">
+                        <div>
+                            <span>Operating System</span>
+                            <div class="fee-details">Course Fee: UGX 285,000</div>
+                        </div>
+                        <span class="status status-paid">PAID</span>
+                    </li>
+                    <li class="course-item paid">
+                        <div>
+                            <span>Computer Software</span>
+                            <div class="fee-details">Course Fee: UGX 285,000</div>
+                        </div>
+                        <span class="status status-paid">PAID</span>
+                    </li>
+                    <li class="course-item paid">
+                        <div>
+                            <span>Computer Applications</span>
+                            <div class="fee-details">Course Fee: UGX 285,000</div>
+                        </div>
+                        <span class="status status-paid">PAID</span>
+                    </li>
+                </ul>
+                
+                <div class="fee-summary">
+                    <div class="fee-item total-paid">
+                        <div class="fee-amount">UGX 1,140,000</div>
+                        <div class="fee-label">Total Paid</div>
+                    </div>
+                    <div class="fee-item unchr">
+                        <div class="fee-amount">UGX 20,000</div>
+                        <div class="fee-label">UNCHR Contribution</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-exclamation-circle"></i> Unpaid Courses</h3>
+                <ul class="courses-list">
+                    <li class="course-item unpaid">
+                        <div>
+                            <span>Entrepreneur Development</span>
+                            <div class="fee-details">Course Fee: UGX 701,000</div>
+                        </div>
+                        <span class="status status-unpaid">UNPAID</span>
+                    </li>
+                    <li class="course-item unpaid">
+                        <div>
+                            <span>Communication Skills</span>
+                            <div class="fee-details">Course Fee: UGX 701,000</div>
+                        </div>
+                        <span class="status status-unpaid">UNPAID</span>
+                    </li>
+                </ul>
+                
+                <div class="fee-summary">
+                    <div class="fee-item pending">
+                        <div class="fee-amount">UGX 1,402,000</div>
+                        <div class="fee-label">Total Pending</div>
+                    </div>
+                </div>
+                
+                <div class="notice">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>Payment Notice:</strong> You have not yet cleared the payment for optional courses. 
+                        Please complete your payment of UGX 1,402,000 to avoid any registration issues.
+                    </div>
+                </div>
+                
+                <button class="payment-btn">
+                    <i class="fas fa-credit-card"></i> Pay Outstanding Balance Now
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Kabale University Student Portal. All rights reserved.</p>
+            <p>Contact: finance@kabaleuniversity.ac.ug | Tel: +256-XXX-XXXXXX</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple animation for payment button
+        document.querySelector('.payment-btn').addEventListener('click', function() {
+            alert('You are being redirected to the payment gateway. Please have your payment details ready.');
+        });
+        
+        // Add subtle animation to cards on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
